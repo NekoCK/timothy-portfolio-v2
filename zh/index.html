@@ -6,9 +6,7 @@
 <meta name="description" content="從使用者、商業與技術限制中找出核心問題，做出清楚的產品決策，再把解法變成團隊能持續使用的系統。"><link rel="canonical" href="https://nekock.github.io/timothy-portfolio-v2/zh/"><link rel="alternate" hreflang="en" href="https://nekock.github.io/timothy-portfolio-v2/"><link rel="alternate" hreflang="zh-Hant" href="https://nekock.github.io/timothy-portfolio-v2/zh/"><link rel="alternate" hreflang="ja" href="https://nekock.github.io/timothy-portfolio-v2/ja/"><link rel="alternate" hreflang="x-default" href="https://nekock.github.io/timothy-portfolio-v2/"><title>Timothy Lau｜資深產品設計師</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Noto+Serif+TC:wght@700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v3/site.css">
-<script src="../assets/v3/site.js" defer></script>
-<style>
+<link rel="stylesheet" href="../assets/v3/site.css"><style>
 :root{
   --ink:#0B132B;--ink-dim:#060B18;--sand:#F3F4F6;--sand-2:#E9EBEF;--card:#FFFFFF;--text:#17233F;--muted:#62656C;
   --line:rgba(23,35,63,.14);--blue:#2E5BD6;--deep:#1B3160;--on-ink:#F6F6F4;--on-ink-muted:#AEB8D0;
@@ -121,7 +119,7 @@ p.lead{margin-top:20px;font-size:clamp(15px,1.25vw,19px);line-height:1.75;color:
 .js #hero.settled .h1 .ln{overflow:visible}
 #hero :is(.name,.h1 .ln>span,.lead,.stats){transform-origin:0 100%}
 /* scroll cue + peeking edge */
-.cue{position:absolute;left:50%;bottom:calc(var(--peek) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--on-ink-muted);transition:color .25s var(--ease)}
+.cue{position:absolute;left:50%;bottom:calc(var(--peek) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--on-ink-muted);padding:8px 10px;margin-bottom:-8px;transition:color .25s var(--ease)}
 .cue:hover{color:var(--on-ink)}
 .cue svg{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
@@ -168,8 +166,8 @@ canvas.method:focus-visible{outline:2px solid #9DB7FF;outline-offset:-5px;border
 .col{border-top:1px solid var(--line);padding-top:18px}
 #steps .col{border-top:0;padding-top:8px}
 .col .no{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:.02em}
-.col h4{font-size:clamp(19px,1.7vw,24px);font-weight:700}
-.col .no + h4{margin-top:8px}
+.col :is(h3,h4){font-size:clamp(19px,1.7vw,24px);font-weight:700}
+.col .no + :is(h3,h4){margin-top:8px}
 .col p{font-size:15px;line-height:1.75;color:var(--muted);margin-top:8px}
 #about{padding-bottom:clamp(48px,8vh,96px)}
 #value{padding-top:clamp(24px,4vh,48px)}
@@ -264,7 +262,7 @@ canvas.method:focus-visible{outline:2px solid #9DB7FF;outline-offset:-5px;border
 #contact .h2{max-width:13.5em}
 #contact .body{color:var(--on-ink-muted);max-width:46ch;font-size:16px}
 #contact .me{max-width:40em;padding-top:18px;border-top:1px solid rgba(246,246,244,.14);font-size:14.5px;line-height:1.8;color:var(--on-ink-muted)}
-footer .totop{transition:color .25s var(--ease)}
+footer .totop{display:inline-block;padding:8px 0;margin:-8px 0;transition:color .25s var(--ease)}
 footer .totop:hover{color:var(--on-ink)}
 footer{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;justify-content:space-between;font-size:13px;color:var(--on-ink-muted)}
 
@@ -391,7 +389,7 @@ footer{bottom:92px}
   .span-5,.span-7{grid-column:span 12}
 }
 </style>
-</head>
+<script src="../assets/v3/site.js" defer></script></head>
 <body data-page="home">
 <header data-tone="dark" data-compact="false">
   <a class="brand" href="#hero" aria-label="Timothy Lau">
@@ -411,14 +409,7 @@ footer{bottom:92px}
         <a role="menuitemradio" aria-checked="false" href="../ja/" data-locale="ja">日本語</a>
       </div>
     </div>
-    <div class="resume-wrap">
-      <button class="pill resume-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resume-menu">履歷 <span aria-hidden="true">↓</span></button>
-      <div class="resume-menu" id="resume-menu" data-open="false">
-        <a href="../assets/v3/Timothy-Lau-Resume-EN.pdf" download>英文履歷</a>
-        <a href="../assets/v3/Timothy-Lau-Resume-ZH.pdf" download>中文履歷</a>
-      </div>
-    </div>
-  </nav>
+    <div class="resume-wrap"><button class="pill resume-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resume-menu">履歷 <span aria-hidden="true">↓</span></button><div class="resume-menu" id="resume-menu" data-open="false"><a href="../assets/v3/Timothy-Lau-Resume-EN.pdf" download="">英文履歷</a><a href="../assets/v3/Timothy-Lau-Resume-ZH.pdf" download="">中文履歷</a></div></div></nav>
 </header>
 
 <div class="ask" id="ask" data-dock="false" data-open="false">
@@ -441,7 +432,7 @@ footer{bottom:92px}
     <div class="copy">
       <p class="name iv" style="--d:.1s">產品設計師 · 從產品定義到交付</p>
       <h1 class="h1"><span class="ln"><span class="soft">我把複雜限制，轉化成</span></span><span class="ln"><span>清楚的產品決策與<span class="serif gt">可擴展的產品</span>。</span></span></h1>
-      <p class="lead iv" style="--d:.65s">我整合使用者需求、商業目標與技術條件，再把產品方向轉化成好用的工作流程，以及團隊能持續交付的系統。</p>
+      <p class="lead iv" style="--d:.65s">我整合使用者需求、商業目標與技術條件，再把產品方向轉化成好用的工作流程，以及團隊能持續交付的設計系統與產品規則。</p>
     </div>
     <div class="stats iv" style="--d:.85s">
       <div class="stat"><b><span class="num-c" data-to="9">9</span><small>年</small></b><span>產品設計經驗</span></div>
@@ -473,9 +464,9 @@ footer{bottom:92px}
     <button class="mhint" id="mplay" type="button" hidden><i aria-hidden="true"></i><span>再看一次</span></button>
   </div>
   <div class="cols" id="steps">
-    <div class="col rv" style="--d:.1s"><div class="no">01</div><h4>讓問題變清楚</h4><p>把零散的需求、症狀與限制收斂成團隊真正需要處理的核心問題。</p></div>
-    <div class="col rv key" style="--d:.2s"><div class="no">02</div><h4>讓方向能被決定</h4><p>把不同方案、風險與取捨攤開，讓團隊從討論走到可執行的產品決策。</p></div>
-    <div class="col rv" style="--d:.3s"><div class="no">03</div><h4>讓決策能持續落地</h4><p>把一次性的解法轉成可複用的產品規則、流程或系統，降低後續重工與協作成本。</p></div>
+    <div class="col rv" style="--d:.1s"><div class="no">01</div><h3>讓問題變清楚</h3><p>把零散的需求、症狀與限制收斂成團隊真正需要處理的核心問題。</p></div>
+    <div class="col rv key" style="--d:.2s"><div class="no">02</div><h3>讓方向能被決定</h3><p>把不同方案、風險與取捨攤開，讓團隊從討論走到可執行的產品決策。</p></div>
+    <div class="col rv" style="--d:.3s"><div class="no">03</div><h3>讓決策能持續落地</h3><p>把一次性的解法轉成可複用的設計系統、產品規則或流程，降低後續重工與協作成本。</p></div>
   </div>
 </section>
 
@@ -484,9 +475,9 @@ footer{bottom:92px}
     <div class="rv" style="--d:.35s"><span class="chip">團隊得到什麼</span>
     <h2 class="h2" style="margin-top:14px"><span class="ph">讓清楚的判斷，</span><span class="ph">變成團隊前進的基礎。</span></h2></div>
     <div class="cols">
-      <div class="col rv" style="--d:.5s"><h4>少走回頭路</h4><p>在投入開發前先把真正問題、限制與取捨看清楚，減少做到一半才重來。</p></div>
-      <div class="col rv" style="--d:.62s"><h4>少來回對齊</h4><p>讓 PM、設計、工程與商業團隊從同一個問題與選項開始討論，更快做出下一步決定。</p></div>
-      <div class="col rv" style="--d:.74s"><h4>不用每次從零開始</h4><p>把有效的做法沉澱成可複用的規則與基礎，讓後續交付不用重新摸索。</p></div>
+      <div class="col rv" style="--d:.5s"><h3>少走回頭路</h3><p>在投入開發前先把真正問題、限制與取捨看清楚，減少做到一半才重來。</p></div>
+      <div class="col rv" style="--d:.62s"><h3>少來回對齊</h3><p>讓 PM、設計、工程與商業團隊從同一個問題與選項開始討論，更快做出下一步決定。</p></div>
+      <div class="col rv" style="--d:.74s"><h3>不用每次從零開始</h3><p>把有效的做法沉澱成可複用的規則與基礎，讓後續交付不用重新摸索。</p></div>
     </div>
   </div>
 </section>
@@ -638,7 +629,7 @@ const WORK=[
       "工程＋設計投入"
     ],
     "c": "assets/images/original/insuranceHero.webp",
-    "s": "<img class=\"win\" alt=\"\" src=\"../assets/images/original/insuranceProcess3.webp\" style=\"left:9%;top:12%;width:116%;height:100%;object-position:0 0\" loading=\"eager\" fetchpriority=\"high\" width=\"1518\" height=\"1442\">"
+    "s": "<img class=\"win\" alt=\"\" src=\"../assets/images/original/insuranceProcess3.webp\" style=\"left:9%;top:12%;width:116%;height:100%;object-position:0 0\" width=\"1518\" height=\"1442\" loading=\"eager\" fetchpriority=\"high\">"
   },
   {
     "t": "<span class=\"ph\">把兩套產品的重複設計，</span><span class=\"ph\">收斂成能共同迭代的基礎</span>",
@@ -653,7 +644,7 @@ const WORK=[
       "單畫面建置時間"
     ],
     "c": "assets/images/original/onesleeveHero.webp",
-    "s": "<img class=\"win\" alt=\"\" src=\"../assets/images/original/onesleeveResult2.webp\" style=\"left:8%;top:9%;width:104%;height:auto;aspect-ratio:1542/964;object-position:0 0\" loading=\"eager\" fetchpriority=\"high\" width=\"1542\" height=\"964\"><img class=\"win\" alt=\"\" src=\"../assets/images/original/onesleeveResult5.webp\" style=\"left:26%;top:42%;width:104%;height:auto;aspect-ratio:1544/1004;object-position:0 0\" loading=\"eager\" fetchpriority=\"high\" width=\"1544\" height=\"1004\">"
+    "s": "<img class=\"win\" alt=\"\" src=\"../assets/images/original/onesleeveResult2.webp\" style=\"left:8%;top:9%;width:104%;height:auto;aspect-ratio:1542/964;object-position:0 0\" width=\"1542\" height=\"964\" loading=\"eager\" fetchpriority=\"high\"><img class=\"win\" alt=\"\" src=\"../assets/images/original/onesleeveResult5.webp\" style=\"left:26%;top:42%;width:104%;height:auto;aspect-ratio:1544/1004;object-position:0 0\" width=\"1544\" height=\"1004\" loading=\"eager\" fetchpriority=\"high\">"
   },
   {
     "t": "<span class=\"ph\">推翻「通用遙控器」假設，</span><span class=\"ph\">把產品改成情境式智慧家庭</span>",
@@ -1644,6 +1635,7 @@ addEventListener('resize',onScroll);
     const [e,es]=top(ENT,q),[f,fs]=top(FACET,q),[g,gs]=top(GEN,q),other=/其他|別的|全部|整體|總共|所有/.test(q);
     if(DOC){
       const [d,ds]=top(DOC.items,q),here=!ctx||ctx===DOC.id||/這個案例|這個專案|這頁|本案|此案/.test(q);
+      /* another experience is only followed when it is named more clearly than anything on this page */
       if(e&&e!==DOC.id&&es>ds)return f?e+'.'+f:e;
       if(!here&&f&&!other&&fs>=gs&&fs>=ds&&follow(q))return ctx+'.'+f;
       if(d&&ds>=gs)return tie(DOC.items,q,'d.')||'d.'+d;

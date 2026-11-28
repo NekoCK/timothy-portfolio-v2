@@ -121,7 +121,7 @@ p.lead{margin-top:20px;font-size:clamp(15px,1.25vw,19px);line-height:1.75;color:
 .js #hero.settled .h1 .ln{overflow:visible}
 #hero :is(.name,.h1 .ln>span,.lead,.stats){transform-origin:0 100%}
 /* scroll cue + peeking edge */
-.cue{position:absolute;left:50%;bottom:calc(var(--peek) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--on-ink-muted);transition:color .25s var(--ease)}
+.cue{position:absolute;left:50%;bottom:calc(var(--peek) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--on-ink-muted);padding:8px 10px;margin-bottom:-8px;transition:color .25s var(--ease)}
 .cue:hover{color:var(--on-ink)}
 .cue svg{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
@@ -168,8 +168,8 @@ canvas.method:focus-visible{outline:2px solid #9DB7FF;outline-offset:-5px;border
 .col{border-top:1px solid var(--line);padding-top:18px}
 #steps .col{border-top:0;padding-top:8px}
 .col .no{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:.02em}
-.col h4{font-size:clamp(19px,1.7vw,24px);font-weight:700}
-.col .no + h4{margin-top:8px}
+.col :is(h3,h4){font-size:clamp(19px,1.7vw,24px);font-weight:700}
+.col .no + :is(h3,h4){margin-top:8px}
 .col p{font-size:15px;line-height:1.75;color:var(--muted);margin-top:8px}
 #about{padding-bottom:clamp(48px,8vh,96px)}
 #value{padding-top:clamp(24px,4vh,48px)}
@@ -264,7 +264,7 @@ canvas.method:focus-visible{outline:2px solid #9DB7FF;outline-offset:-5px;border
 #contact .h2{max-width:13.5em}
 #contact .body{color:var(--on-ink-muted);max-width:46ch;font-size:16px}
 #contact .me{max-width:40em;padding-top:18px;border-top:1px solid rgba(246,246,244,.14);font-size:14.5px;line-height:1.8;color:var(--on-ink-muted)}
-footer .totop{transition:color .25s var(--ease)}
+footer .totop{display:inline-block;padding:8px 0;margin:-8px 0;transition:color .25s var(--ease)}
 footer .totop:hover{color:var(--on-ink)}
 footer{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;justify-content:space-between;font-size:13px;color:var(--on-ink-muted)}
 
@@ -398,7 +398,7 @@ footer{bottom:92px}
 
 /* hero: a framed panel on the dark surface; the cover sits on the right and fades into the panel */
 .chero{position:relative;padding:112px 0 72px;background:radial-gradient(120% 90% at 80% 0%,#1B2F5E 0%,#132248 38%,#0B132B 72%);color:var(--on-ink);--g1:#3D6BFF;--g2:#6FA8FF;--g3:#A8F2FF;--kw:#B8CCFF}
-.back{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--on-ink-muted);transition:color .25s var(--ease)}
+.back{display:inline-flex;align-items:center;gap:8px;padding:8px 0;margin:-8px 0;font-size:14px;font-weight:600;color:var(--on-ink-muted);transition:color .25s var(--ease)}
 .back:hover{color:var(--on-ink)}
 .cframe{position:relative;isolation:isolate;margin-top:18px;min-height:620px;border-radius:26px;overflow:hidden;background:#0E1A3A;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 80px rgba(0,0,0,.35)}
 .ccover{position:absolute;inset:0;z-index:0;margin:0}
@@ -412,7 +412,7 @@ footer{bottom:92px}
 .ch1{margin-top:16px;font-size:clamp(32px,3.6vw,54px);line-height:1.2;font-weight:900}
 .ch1 .soft{color:var(--on-ink-muted)}
 .clede{margin-top:20px;max-width:46em;font-size:clamp(16px,1.2vw,18px);line-height:1.85;color:var(--on-ink-muted)}
-.facts{display:grid;grid-template-columns:max-content max-content minmax(0,1fr) minmax(0,1.35fr);gap:0 34px;margin:30px 0 0;padding:16px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
+.facts{display:grid;grid-template-columns:fit-content(220px) max-content minmax(0,1fr) minmax(0,1.35fr);gap:0 34px;margin:30px 0 0;padding:16px 0;border-top:1px solid rgba(255,255,255,.18);border-bottom:1px solid rgba(255,255,255,.18)}
 .facts dt{font-size:13px;color:var(--on-ink-muted)}
 .facts dd{margin:6px 0 0;font-size:15px;font-weight:600;line-height:1.5}
 .kfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16)}
@@ -451,8 +451,8 @@ footer{bottom:92px}
 .prose p{max-width:44em;margin-top:18px;font-size:17px;line-height:1.85;color:var(--muted)}
 .prose p b{display:block;color:var(--text)}
 .csub{position:relative;margin-top:clamp(96px,12vh,128px);scroll-margin-top:84px}
-.csub > .k{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
-.csub > .k::before{display:none}
+.csub > .k{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--blue)}
+.csub > .k::before{content:"";display:block;width:16px;height:1px;background:currentColor}
 .csub > h3{margin-top:14px;font-size:30px;line-height:1.38;font-weight:850}
 .csub > .prose{margin-top:6px}
 /* a section intro with its supporting note set beside it */
@@ -469,7 +469,7 @@ figure.mc{margin:56px 0 0}
 figure.mc img{display:block;width:100%;height:auto;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 figure.mc figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;margin-top:12px;font-size:15px;line-height:1.65;color:var(--muted)}
 figure.mc figcaption b{display:block;margin-bottom:2px;color:var(--text);font-weight:750}
-.zoom{all:unset;flex:none;cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap}
+.zoom{all:unset;flex:none;cursor:pointer;font-size:13px;font-weight:700;color:var(--blue);white-space:nowrap;padding:6px 4px;margin:-6px -4px}
 .zoom:hover{text-decoration:underline}
 .zoom:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
 figure img[data-zoom]{cursor:zoom-in}
@@ -479,7 +479,7 @@ figure img[data-zoom]{cursor:zoom-in}
 /* problems and evidence: columns, no cards */
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px;margin-top:56px}
 .pcard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--sand-2);box-shadow:0 0 0 1px var(--line)}
-.pcard h4{margin-top:20px;font-size:22px;font-weight:850}
+.pcard :is(h3,h4){margin-top:20px;font-size:22px;font-weight:850}
 .pcard p{margin-top:8px;font-size:15px;line-height:1.8;color:var(--muted)}
 .ecard{padding-top:16px;border-top:1px solid var(--line)}
 .ecard .k{display:block;font-size:13px;font-weight:800;color:var(--text)}
@@ -492,7 +492,7 @@ figure img[data-zoom]{cursor:zoom-in}
 .opt{display:grid;grid-row:span 9;grid-template-rows:subgrid;row-gap:0;align-content:start}
 .opt .bd,.opt dl{display:contents}
 .opt .meta{grid-row:1;margin-top:24px}
-.opt h4{grid-row:2}
+.opt :is(h3,h4){grid-row:2}
 .opt .viz{grid-row:3}
 .opts.two{grid-template-rows:repeat(3,auto)}
 .opts.two .opt{grid-row:span 3}
@@ -506,7 +506,7 @@ figure img[data-zoom]{cursor:zoom-in}
 .opt .meta{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:700;color:var(--muted)}
 .opt .st{font-size:13px;font-weight:700;color:var(--muted)}
 .opt[data-status="chosen"] .st{color:var(--blue)}
-.opt h4{margin-top:8px;font-size:22px;font-weight:850}
+.opt :is(h3,h4){margin-top:8px;font-size:22px;font-weight:850}
 .opt[data-status="chosen"] h4{color:var(--deep)}
 .opt p{margin-top:10px;font-size:15px;line-height:1.8;color:var(--muted)}
 .opt dt{margin-top:22px;font-size:13px;font-weight:800;color:var(--text)}
@@ -571,7 +571,7 @@ figure img[data-zoom]{cursor:zoom-in}
 .tier ul{grid-row:4}
 .tier .viz{display:grid;place-items:center;height:clamp(180px,14vw,210px);margin:20px 0 6px;border-radius:12px;background:#F4F6FB}
 .tier .hd{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.tier h4{font-size:22px;font-weight:850}
+.tier h4{font-size:18px;font-weight:850}
 .tier b.lv{font-size:13px;font-weight:800;color:var(--blue);white-space:nowrap}
 .tier p{margin-top:10px;font-size:15px;line-height:1.8;color:var(--muted)}
 .tier ul{margin:14px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.8;color:var(--text)}
@@ -622,7 +622,7 @@ figure img[data-zoom]{cursor:zoom-in}
 
 .related{padding:clamp(104px,13vh,156px) 0;border-top:1px solid var(--line)}
 .related .hd{display:flex;justify-content:space-between;align-items:end;gap:20px}
-.related .hd a{font-size:15px;font-weight:700;color:var(--blue)}
+.related .hd a{display:inline-block;padding:6px 0;margin:-6px 0;font-size:15px;font-weight:700;color:var(--blue)}
 .related .hd a:hover{text-decoration:underline}
 .rgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px;margin-top:44px}
 .rcard{display:flex;flex-direction:column}
@@ -699,7 +699,7 @@ figure.mc.narrow{max-width:760px}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
 .role{padding:28px 28px 30px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .role .k{display:block;font-size:13px;font-weight:800;color:var(--blue)}
-.role h4{margin-top:8px;font-size:21px;font-weight:850;line-height:1.35;color:var(--deep)}
+.role :is(h3,h4){margin-top:8px;font-size:21px;font-weight:850;line-height:1.35;color:var(--deep)}
 .role p{margin-top:12px;font-size:15px;line-height:1.8;color:var(--muted)}
 .roles + .prose{margin-top:48px}
 /* (pnl width can be set per figure) */
@@ -871,7 +871,7 @@ details.src > figure.mc,details.src .figs3{margin:4px 0 24px}
 .states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
 .st{padding:26px 26px 28px;border-radius:18px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
 .st .tag{display:inline-block;padding:3px 11px;border-radius:999px;background:var(--deep);font-size:12.5px;font-weight:800;color:#fff}
-.st h4{margin-top:12px;font-size:20px;font-weight:850;color:var(--deep)}
+.st :is(h3,h4){margin-top:12px;font-size:20px;font-weight:850;color:var(--deep)}
 .st ul{display:grid;gap:6px;margin:12px 0 0;padding:0 0 0 18px;font-size:15px;line-height:1.7;color:var(--text)}
 .st p{margin-top:12px;font-size:14.5px;line-height:1.7;color:var(--muted)}
 .st:nth-child(2) .tag{background:#EAF0FF;color:var(--blue)}
@@ -895,14 +895,14 @@ details.src > figure.mc,details.src .figs3{margin:4px 0 24px}
 .q{padding:26px 30px 28px}
 .q:nth-child(odd){border-right:1px dashed rgba(23,35,63,.3)}
 .q:nth-child(-n+2){border-bottom:1px dashed rgba(23,35,63,.3)}
-.q h5{font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
+.q :is(h4,h5){font-size:13px;font-weight:800;letter-spacing:.04em;color:var(--muted)}
 .q ul{display:grid;gap:14px;margin:16px 0 0;padding:0;list-style:none}
 .q li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.65;color:var(--muted)}
 .q li::before{content:"";position:absolute;left:1px;top:.42em;width:11px;height:11px;border-radius:50%;background:var(--text)}
 .q li b{display:block;font-size:16px;font-weight:800;color:var(--text)}
 .q p{margin-top:16px;font-size:14.5px;line-height:1.65;color:var(--muted)}
 .q.core{background:rgba(46,91,214,.07)}
-.q.core h5{color:var(--blue)}
+.q.core :is(h4,h5){color:var(--blue)}
 .q.core li::before{background:var(--blue)}
 .q.later li::before{background:transparent;box-shadow:inset 0 0 0 2px var(--text)}
 .q.empty{background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(23,35,63,.05) 11px 12px)}
@@ -1013,7 +1013,7 @@ details.src > figure.mc,details.src .figs3{margin:4px 0 24px}
 .vs .pq{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:16px}
 .vs .pq svg{width:28px;height:28px;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .vs .k{display:block;font-size:13px;font-weight:800;color:var(--muted)}
-.vs h4{margin-top:4px;font-size:18px;line-height:1.45;color:var(--text)}
+.vs :is(h3,h4){margin-top:4px;font-size:18px;line-height:1.45;color:var(--text)}
 .vs p{margin-top:8px;font-size:15px;line-height:1.8;color:var(--muted)}
 .vs .ar{justify-self:center;margin-top:26px;font-style:normal;font-size:18px;color:var(--blue)}
 .vs .pa{padding-left:22px;border-left:2px solid var(--blue)}
@@ -1039,7 +1039,7 @@ details.src > figure.mc,details.src .figs3{margin:4px 0 24px}
 @media (max-width:860px){.vs .hd{display:none}.vs .row{grid-template-columns:1fr;row-gap:16px}.vs .ar{display:none}}
 
 .pcard .k{display:block;margin-top:20px;font-size:13px;font-weight:800;color:var(--blue)}
-.pcard .k+h4{margin-top:4px}
+.pcard .k+:is(h3,h4){margin-top:4px}
 .ans{margin-top:12px;font-size:14px;line-height:1.7;color:var(--muted)}
 .ans b{color:var(--blue);font-weight:800}
 
@@ -1054,7 +1054,7 @@ details.src > figure.mc,details.src .figs3{margin:4px 0 24px}
 .strip>div[data-open] .k{color:var(--blue)}
 @media (max-width:860px){.strip{grid-template-columns:1fr}.strip>div+div{border-left:0;border-top:1px solid var(--line)}}
 
-h4.sub{margin-top:72px;font-size:22px;font-weight:850;line-height:1.4;color:var(--text)}
+:is(h3,h4).sub{margin-top:72px;font-size:22px;font-weight:850;line-height:1.4;color:var(--text)}
 .fplay .side h4{margin-bottom:22px;font-size:20px;font-weight:850;line-height:1.45;color:var(--text)}
 /* 情境＋共同限制：沿用頁面既有的細線欄位，不用色塊提示框 */
 .scn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:72px;margin-top:28px;border-top:1px solid var(--line)}
@@ -1063,11 +1063,11 @@ h4.sub{margin-top:72px;font-size:22px;font-weight:850;line-height:1.4;color:var(
 .scn .k{display:block;font-size:13px;font-weight:800;color:var(--blue)}
 .scn h4{margin-top:6px;font-size:20px;line-height:1.45;color:var(--text)}
 .scn ul{margin:12px 0 0;padding:0;list-style:none;font-size:15px;line-height:1.9;color:var(--muted)}
-.scn .lim{grid-column:1/-1;display:grid;grid-template-columns:132px minmax(0,1fr);gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.scn .lim{grid-column:1/-1;display:grid;grid-template-columns:1fr;gap:6px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .scn .lim .k{color:#C0392F}
 .scn .lim p{margin:0;font-size:19px;font-weight:750;line-height:1.6;color:var(--text)}
 .ctxbox + .intro2{margin-top:48px}
-h4.sub + .csub{margin-top:40px}
+:is(h3,h4).sub + .csub{margin-top:40px}
 /* 摘要的前後對照：兩列流程，用頁面自己的字與線，不用外部圖檔 */
 .ba{margin-top:48px;border-bottom:1px solid var(--line)}
 .ba .row{display:grid;grid-template-columns:minmax(0,310px) minmax(0,1fr);gap:40px;align-items:center;padding:44px 0 36px;border-top:1px solid var(--line)}
@@ -1095,7 +1095,7 @@ h4.sub + .csub{margin-top:40px}
   .ba .grp[data-note]::after{left:12px;top:8px;bottom:auto;transform:none;padding:0;background:none}
 }
 .vs a.pa{display:block}
-.vs a.pa:hover h4{color:var(--blue)}
+.vs a.pa:hover :is(h3,h4){color:var(--blue)}
 .chosen figure.mc{margin-top:28px}
 /* 五個頁面並排：欄位標籤對齊圖片內的五欄 */
 .flow + figure.pages{margin-top:28px}
@@ -1108,12 +1108,98 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
 }
 /* 四個客戶 */
 .clients.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
-.client .src{display:inline-block;margin-top:8px;font-size:13px;font-weight:700;color:var(--blue)}
+.client .src{display:inline-block;margin:2px 0 -6px;padding:6px 0;font-size:13px;font-weight:700;color:var(--blue)}
 .client .src:hover{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:1100px){.clients.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.clients.four{grid-template-columns:1fr}}
+/* file layers: four layers kept in three kinds of file, with who edits each and what engineers look up */
+.lwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ltab{width:100%;min-width:700px;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.7}
+.ltab col.rh{width:124px}
+.ltab th,.ltab td{padding:16px 20px 16px 0;text-align:left;vertical-align:top;font-weight:400}
+.ltab thead .files th{padding:0 20px 0 0;font-size:13px;font-weight:800;color:var(--muted)}
+.ltab thead .files th span{display:block;padding-top:10px;border-top:2px solid var(--deep)}
+.ltab thead .lay th{padding:8px 20px 14px 0;font-size:18px;font-weight:800;color:var(--text)}
+.ltab thead .lay b{display:block;font-size:13px;font-weight:800;color:var(--blue)}
+.ltab tbody tr{border-top:1px solid var(--line)}
+.ltab tbody tr:last-child{border-bottom:1px solid var(--line)}
+.ltab tbody th{font-size:13px;font-weight:800;color:var(--muted)}
+.ltab tbody td{color:var(--text)}
+.ltab tbody em{font-style:normal;font-weight:800;color:var(--blue)}
+/* token flow: brand palette → Theme Color steps → interface roles, one row per brand */
+.tflow .hd,.tflow .row{display:grid;grid-template-columns:minmax(0,.9fr) 36px minmax(0,1.5fr) 36px minmax(0,1.25fr);align-items:center}
+.tflow .hd{padding:0 24px 12px;font-size:13px;font-weight:800;color:var(--text)}
+.tflow .hd span:nth-child(2){grid-column:3}.tflow .hd span:nth-child(3){grid-column:5}
+.tflow .hd small{display:block;margin-top:2px;font-size:13px;font-weight:600;color:var(--muted)}
+.tflow .row{margin-top:12px;padding:24px;border-radius:14px;background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--text);--sub:var(--muted)}
+.tflow .row.dk{background:#171717;box-shadow:none;color:#F6F6F4;--sub:#AEB8D0}
+.tflow .tfl{display:none}
+.tflow i{display:block;font-style:normal}
+.tflow code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;font-weight:600}
+.tflow .bnd b{display:block;font-size:17px;font-weight:800}
+.tflow .bnd span{display:flex;align-items:center;gap:12px;margin-top:12px}
+.tflow .bnd .sw{flex:none;width:44px;height:44px;border-radius:10px}
+.tflow .bnd code{line-height:1.5;color:var(--sub)}
+.tflow .ar{text-align:center;font-size:18px;color:var(--blue)}
+.tflow .row.dk .ar{color:#F5C53D}
+.tflow ol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.tflow li{font-size:11px;font-weight:600;line-height:1.3;color:var(--sub);text-align:center}
+.tflow li i{height:36px;margin-bottom:6px;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.tflow .row.dk li i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tflow li.on{color:inherit;font-weight:800}
+.tflow li.on i{outline:2px solid currentColor;outline-offset:2px}
+.tflow .th > code{display:block;margin-top:10px;color:var(--sub)}
+.tflow .ro p{display:grid;grid-template-columns:14px auto;column-gap:10px;align-items:center}
+.tflow .ro p + p{margin-top:14px}
+.tflow .ro p i{width:14px;height:14px;border-radius:4px;grid-row:1;align-self:center}
+.tflow .ro p span{grid-column:2;font-size:13px;color:var(--sub)}
+.tflow .ro p span::before{content:"= "}
+.tflow .ro p small{grid-column:2;margin-top:2px;font-size:12px;line-height:1.5;color:var(--sub)}
+.tflow .hd b{display:block;margin-bottom:2px;font-size:12px;font-weight:800;color:var(--blue)}
+@media (max-width:760px){
+  .tflow .hd{display:none}
+  .tflow .row{grid-template-columns:1fr;row-gap:14px;padding:20px}
+  .tflow .ar{transform:rotate(90deg);justify-self:start;margin-left:14px}
+  .tflow .tfl{display:block;margin-bottom:8px;font-style:normal;font-size:12px;font-weight:800;color:var(--sub)}
+}
+/* Mother → Child tree: one shared library, four product libraries that inherit it */
+.mtree{display:grid;justify-items:center}
+.mtree .mom{display:grid;gap:4px;min-width:min(100%,320px);padding:18px 24px;border-radius:12px;background:var(--deep);color:#fff;text-align:center}
+.mtree .mom b{font-size:18px;font-weight:800}
+.mtree .mom span{font-size:13px;color:#C9D4EE}
+.mtree .trunk{position:relative;width:100%;height:64px}
+.mtree .trunk::before{content:"";position:absolute;left:calc(50% - 1px);top:0;bottom:0;border-left:2px solid var(--deep)}
+.mtree .trunk span{position:absolute;top:18px;font-size:13px;font-weight:800}
+.mtree .trunk .dn{right:calc(50% + 14px);color:var(--deep)}
+.mtree .trunk .up{left:calc(50% + 34px);color:var(--blue)}
+.mtree .trunk .up::before{content:"";position:absolute;left:-22px;top:-12px;height:40px;border-left:2px dashed var(--blue)}
+.mtree .trunk .up::after{content:"";position:absolute;left:-26px;top:-14px;width:8px;height:8px;border-top:2px solid var(--blue);border-left:2px solid var(--blue);transform:rotate(45deg)}
+.mtree .kids{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;width:100%;list-style:none;margin:20px 0 0;padding:0}
+.mtree .kids::before{content:"";position:absolute;top:-20px;left:calc((100% - 48px)/8 - 1px);right:calc((100% - 48px)/8 - 1px);border-top:2px solid var(--deep)}
+.mtree .kids li{position:relative;display:grid;gap:4px;padding:16px 18px;border-radius:12px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.mtree .kids li::before{content:"";position:absolute;left:calc(50% - 1px);top:-20px;height:20px;border-left:2px solid var(--deep)}
+.mtree .kids b{font-size:15px;font-weight:800;color:var(--text)}
+.mtree .kids span{font-size:13px;color:var(--muted)}
+.mtree figcaption{justify-self:stretch}
+@media (max-width:760px){
+  .mtree .kids{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .mtree .kids{margin-top:0}
+  .mtree .kids::before,.mtree .kids li::before{display:none}
+}
+
+/* numbered redesign items in the apply strip (same circle as .klist) */
+.strip ol{display:flex;flex-direction:column;gap:4px;margin:6px 0 0;padding:0;list-style:none;counter-reset:rd}
+.strip ol li{counter-increment:rd;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;line-height:1.5}
+.strip ol li::before{content:counter(rd);flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--deep);font-size:11px;font-weight:800;color:#fff}
+.strip ol a{color:var(--text);text-decoration:none}
+.strip ol a:hover{color:var(--blue)}
+
+/* readability: results footnote — shorter lines, larger text */
+.calc + .note2{max-width:40em;font-size:14px}
+/* the numbered redesign items jump to the decisions below */
+.strip ol a span{margin-left:6px;font-weight:700;color:var(--blue)}
 </style>
-<script src="../../../assets/v3/site.js" defer></script></head>
+<script src="../../../assets/v3/site.js" defer></script><style>#s-summary .prose{max-width:none}</style></head>
 <body data-page="insurance">
 <header data-tone="dark" data-compact="false">
   <a class="brand" href="../../../zh/" aria-label="Timothy Lau">
@@ -1161,10 +1247,10 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
         <h1 class="ch1"><span class="soft">重新定義客製邊界，</span><br>讓每個新客戶<span class="serif gt">不再從零開始</span></h1>
         <p class="clede">團隊原本想用標準流程加快交付，但我在訪談與交付回顧中發現，真正卡住的是「哪些應該固定、哪些可以保留彈性」。因此我建立「範本＋受控模組化」的交付模型，讓需求更容易收斂，設計與工程也能複用既有成果。</p>
         <dl class="facts">
-          <div><dt>角色</dt><dd>主責產品設計師</dd></div>
+          <div><dt>角色</dt><dd><span class="ph">主責產品設計師・</span><span class="ph">帶領 1 位設計師</span></dd></div>
           <div><dt>期間</dt><dd>2024.11–2024.12</dd></div>
-          <div><dt>團隊</dt><dd>業務、產品、設計、工程</dd></div>
-          <div><dt>範圍</dt><dd><span class="ph">問題定義、</span><span class="ph">交付模型、</span><span class="ph">配置邊界、</span><span class="ph">表單與申請流程設計</span></dd></div>
+          <div><dt>團隊</dt><dd><span class="ph">業務、產品、</span><span class="ph">設計、工程</span></dd></div>
+          <div><dt>範圍</dt><dd><span class="ph">問題定義、</span><span class="ph">交付模型、</span><span class="ph">配置邊界、</span><span class="ph">品牌變數</span><span class="ph">與共用元件、</span><span class="ph">表單與申請流程設計</span></dd></div>
         </dl>
         <div class="kfig" id="kfig">
           <div><b aria-label="3 個月以上縮短到約 1 個月"><span class="n" data-to="3" data-suffix="+">3+</span><small>月</small><i>→</i><small>約</small><span class="n" data-to="1">1</span><small>月</small></b><span>每個新客戶案從需求確認到交出初版的時間</span><em>約縮短 67%</em></div>
@@ -1187,7 +1273,7 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
 <div class="csheet" id="csheet">
 <section class="csec" id="s-summary"><div class="cshell cin">
   <div class="prose rv"><span class="eb">案例摘要</span>
-    <h2>調整前每個客戶從頭談，<br>調整後從範本開始選<small>範本先界定可以選的範圍，<br>差異再用可複用的模組處理。</small></h2></div>
+    <h2><span class="ph">把來回確認需求，</span><span class="ph">變成在範本裡選擇</span><small>範本先界定可以選的範圍，差異再用可複用的模組處理。</small></h2></div>
   <div class="ba rv" role="img" aria-label="調整前：客戶需求要在業務溝通與內部修改之間多次來回，才進入開發與交付。調整後：客戶從範本選擇，團隊配置模組，再開發與交付。">
     <div class="row">
       <div class="hd"><span class="k">調整前</span><b>需求沒有範圍，要多次來回才能確定</b></div>
@@ -1208,9 +1294,9 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
   <div class="ctxbox rv"><b>同時進行的第一個客戶專案</b><p>這時保險經紀公司 Marsh 要推出車險。時程很趕：只有一個月可以做出決定，並向 Marsh 提出初版。所以兩件事必須同時進行，一邊整理出可重用的框架，一邊直接把它用在 Marsh 的專案上，Marsh 也成為第一個採用的客戶。</p></div>
   <div class="intro2 rv"><p>我訪談了業務、產品與工程團隊，並比對既有專案的需求對齊與交付紀錄，歸納出三個問題：</p></div>
   <div class="trio">
-    <article class="pcard rv"><img alt="客戶與業務因缺少具體範本而反覆確認需求方向的情境" loading="lazy" src="../../../assets/Insurance/01SalesAndClients.webp" width="1448" height="1086"><div class="bd"><span class="k">問題一</span><h4>需求沒有共同起點</h4><p>沒有共同範本可參考，客戶難以具體表達需求，業務也需要反覆確認方向。</p></div></article>
-    <article class="pcard rv" style="--d:.08s"><img alt="高度自由的產品缺少明確客製化邊界的情境" loading="lazy" src="../../../assets/Insurance/HighFlexible.webp" width="1448" height="1086"><div class="bd"><span class="k">問題二</span><h4>客製沒有清楚邊界</h4><p>缺少明確的配置邊界，團隊難以判斷哪些功能可以複用、哪些需要額外開發。</p></div></article>
-    <article class="pcard rv" style="--d:.16s"><img alt="設計與工程在每個新案中重複投入開發的情境" loading="lazy" src="../../../assets/Insurance/01RepeatToDevelop.webp" width="1448" height="1086"><div class="bd"><span class="k">問題三</span><h4>交付無法穩定複用</h4><p>每個新案都要重新設計、估算與開發，既有成果難以轉化為可重用的交付資產。</p></div></article>
+    <article class="pcard rv"><img alt="客戶與業務因缺少具體範本而反覆確認需求方向的情境" loading="lazy" src="../../../assets/Insurance/01SalesAndClients.webp" width="1448" height="1086"><div class="bd"><span class="k">問題一</span><h3>需求沒有共同起點</h3><p>沒有共同範本可參考，客戶難以具體表達需求，業務也需要反覆確認方向。</p></div></article>
+    <article class="pcard rv" style="--d:.08s"><img alt="高度自由的產品缺少明確客製化邊界的情境" loading="lazy" src="../../../assets/Insurance/HighFlexible.webp" width="1448" height="1086"><div class="bd"><span class="k">問題二</span><h3>客製沒有清楚邊界</h3><p>缺少明確的配置邊界，團隊難以判斷哪些功能可以複用、哪些需要額外開發。</p></div></article>
+    <article class="pcard rv" style="--d:.16s"><img alt="設計與工程在每個新案中重複投入開發的情境" loading="lazy" src="../../../assets/Insurance/01RepeatToDevelop.webp" width="1448" height="1086"><div class="bd"><span class="k">問題三</span><h3>交付無法穩定複用</h3><p>每個新案都要重新設計、估算與開發，既有成果難以轉化為可重用的交付資產。</p></div></article>
   </div>
 </div></section>
 
@@ -1221,23 +1307,23 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
   <div class="vs">
     <div class="hd rv"><span>背景的問題</span><span>對應的決策</span></div>
     <div class="row rv">
-      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H10l-5 4V6z"></path></svg><div><span class="k">問題一</span><h4>需求沒有共同起點</h4><p>客戶說不清楚要什麼，業務反覆確認方向。</p></div></div>
+      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v9H10l-5 4V6z"></path></svg><div><span class="k">問題一</span><h3>需求沒有共同起點</h3><p>客戶說不清楚要什麼，業務反覆確認方向。</p></div></div>
       <i class="ar" aria-hidden="true">→</i>
-      <div class="pa"><span class="k">決策一 · 交付模型</span><h4>用範本當共同起點</h4><p>先給一套具體畫面與可選範圍，需求從選項裡收斂，不再從空白談起。</p></div>
+      <div class="pa"><span class="k">決策一 · 交付模型</span><h3>用範本當共同起點</h3><p>先給一套具體畫面與可選範圍，需求從選項裡收斂。</p></div>
     </div>
     <div class="row rv" style="--d:0.06s">
-      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" stroke-dasharray="3 3"></rect></svg><div><span class="k">問題二</span><h4>客製沒有清楚邊界</h4><p>客戶提出修改時，團隊分不出哪些能直接沿用、哪些要額外開發。</p></div></div>
+      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" stroke-dasharray="3 3"></rect></svg><div><span class="k">問題二</span><h3>客製沒有清楚邊界</h3><p>客戶提出修改時，團隊分不出哪些能直接沿用、哪些要額外開發。</p></div></div>
       <i class="ar" aria-hidden="true">→</i>
-      <div class="pa"><span class="k">決策二 · 配置邊界</span><h4>把可以改的範圍分成三級</h4><p>可以換的（品牌色、圖片）、只能從現有模組選的、不能動的（流程與版面）。客戶一提出修改，就知道屬於哪一級、要不要額外開發。</p></div>
+      <div class="pa"><span class="k">決策二 · 配置邊界</span><h3>把可以改的範圍分成三級</h3><p>可以換的（品牌色、圖片）、只能從現有模組選的、不能動的（流程與版面）。客戶一提出修改，就知道屬於哪一級、要不要額外開發。</p></div>
     </div>
     <div class="row rv" style="--d:0.12s">
-      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M17 4l3 3-3 3"></path><path d="M20 7H9a5 5 0 0 0-5 5"></path><path d="M7 20l-3-3 3-3"></path><path d="M4 17h11a5 5 0 0 0 5-5"></path></svg><div><span class="k">問題三</span><h4>交付無法穩定複用</h4><p>每個新案都重新設計、估算與開發。</p></div></div>
+      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M17 4l3 3-3 3"></path><path d="M20 7H9a5 5 0 0 0-5 5"></path><path d="M7 20l-3-3 3-3"></path><path d="M4 17h11a5 5 0 0 0 5-5"></path></svg><div><span class="k">問題三</span><h3>交付無法穩定複用</h3><p>每個新案都重新設計、估算與開發。</p></div></div>
       <i class="ar" aria-hidden="true">→</i>
-      <div class="pa"><span class="k">決策一＋決策二</span><h4>固定核心，只替換有限模組</h4><p>核心流程與元件共用，差異只發生在預先定義的位置，做過的成果可以直接沿用。</p></div>
+      <div class="pa"><span class="k">決策一＋決策二</span><h3>固定核心，只替換有限模組</h3><p>核心流程與元件共用，差異只發生在預先定義的位置，做過的成果可以直接沿用。</p></div>
     </div>
   </div>
 
-  <h4 class="sub rv">兩個決策的內容</h4>
+  <h3 class="sub rv">兩個決策的內容</h3>
   <div class="csub" id="s-model">
     <span class="k rv">決策一 · 交付模型</span>
     <h3 class="rv">比較三個選項，選出期限內做得到的</h3>
@@ -1274,7 +1360,6 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
       <p class="intro">以基礎版本維持核心體驗，<br>只把可預期差異轉成<b>有限配置</b>。</p>
       <p class="note2">逐案客製在一個月內做不完；單一標準流程做得完，卻回應不了 Marsh 的品牌與商品需求。這個選項在期限內做得到，之後的客戶也能沿用。</p></div>
       <div class="ch-r">
-      <div class="eq"><div><b>範本</b><p>界定可選範圍，避免每次從空白開始談需求。</p></div><i aria-hidden="true">＋</i><div><b>受控模組化</b><p>以基礎版本為主，在預先定義的位置插入、替換或啟用有限選項。</p></div></div>
       <figure class="mc"><img data-zoom data-full="../../../assets/images/original/insuranceProcess3.png" alt="範本的首頁：區塊順序固定，內容是預設文字，並列三種配色" loading="lazy" src="../../../assets/v3/insurance/template-themes.webp" width="1518" height="800"><figcaption><span><b>範本</b>區塊順序固定，內容先放預設文字；客戶從這裡開始選，不必從空白談起。圖為同一份範本的三種配色。</span><button class="zoom" type="button">原尺寸 ↗</button></figcaption></figure>
       <div class="blk">
         <span class="lbl">商業延伸</span>
@@ -1294,13 +1379,13 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
     <h3 class="rv"><span class="ph">決定哪些客製化值得保留、</span><span class="ph">哪些必須固定</span></h3>
     <p class="ans rv">回應背景的<b>問題二</b>（客製沒有清楚邊界），也讓<b>問題三</b>的複用有規則可循。</p>
     <div class="prose rv"><p>可調整項目開放太多，團隊仍得為每個客戶逐案修正設計；開放太少，又無法回應必要的品牌與商業差異。</p></div>
-    <h4 class="sub rv">解決方案</h4>
-    <div class="prose rv"><p>我盤點畫面元素，與產品、工程逐項評估，把差異分為可配置、有限配置與鎖定三個層級。</p></div>
+    <h4 class="sub rv">把可以改的範圍分成三級</h4>
+    <div class="prose rv"><p>我盤點畫面元素，把差異分為可配置、有限配置與鎖定三個層級。</p></div>
     <div class="lvl rv"><b>配置層級</b><span>配置彈性較高</span><i></i><span>限制逐步增加</span></div>
     <div class="tiers rv">
       <section class="tier">
         <div class="viz"><div class="dg" aria-hidden="true"><div class="r"><div class="pgm"><span></span><span></span><span></span></div><i>↔</i><div class="c"><span class="n hot">字</span><span class="n hot">圖</span></div></div></div></div>
-        <div class="hd"><h4>融入客戶品牌</h4><b class="lv">可配置</b></div><p>在既定規則內替換品牌表現，不改變產品核心結構。</p><ul><li>品牌色</li><li>字體</li><li>插圖與圖片</li></ul>
+        <div class="hd"><h4>融入客戶品牌</h4><b class="lv">可配置</b></div><p>依客戶 CI 配出幾組配色讓客戶選擇，並避開常見的易讀性問題；客戶提供的主視覺圖也有固定的尺寸與構圖規格。產品核心結構不變。</p><ul><li>品牌色</li><li>字體</li><li>插圖與圖片</li></ul>
       </section>
       <section class="tier">
         <div class="viz"><div class="dg" aria-hidden="true"><div class="r"><span class="n">核心</span><i>→</i><span class="n hot">位置</span><i>→</i><span class="n">核心</span></div><div class="r"><span class="n">＋ 模組</span><span class="n">↔ 變體</span></div></div></div>
@@ -1312,46 +1397,50 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
       </section>
     </div>
     <p class="ans rv">這個方向由我主導；每一項要放在哪個層級，則和產品、工程團隊逐項評估後共同決定。</p>
-    <h4 class="sub rv">實際做法</h4>
+    <h4 class="sub rv">換品牌只需要換一組數值</h4>
     <div class="prose rv"><p>我們用 Figma 的變數劃出「可以換色」的範圍：每個變數對應一個介面用途，每個品牌一組數值。切換之後整套畫面跟著換，不需要逐頁修改。</p>
       <p>業務拿到客戶的品牌識別規範後，設計師大約 3 分鐘就能套用顏色，馬上給客戶看哪裡還需要調整。</p></div>
+    <h4 class="mini rv">切換品牌色</h4>
     <div class="figs2">
-      <figure class="mc rv"><img data-zoom alt="Figma 變數表：同一組變數，每個品牌一欄數值" loading="lazy" src="../../../assets/images/original/insuranceColorVariant.webp" width="1516" height="702" data-full="../../../assets/images/original/insuranceColorVariant.png"><figcaption><span><b>設定</b>同一組變數，每個品牌一欄數值。</span><button class="zoom" type="button">原尺寸 ↗</button></figcaption></figure>
-      <figure class="mc rv" style="--d:.08s"><img data-zoom data-full="../../../assets/v3/insurance/brands-top-full.jpg" alt="同一套版面套用三個客戶品牌後的首頁" loading="lazy" src="../../../assets/v3/insurance/brands-top.webp" width="2000" height="700"><figcaption><span><b>結果</b>同一套版面，套用三個品牌後的樣子。</span><button class="zoom" type="button">原尺寸 ↗</button></figcaption></figure>
+      <figure class="mc rv"><img data-zoom data-full="../../../assets/images/original/insuranceColorVariant.png" alt="Figma 變數表：同一組變數，每個品牌一欄數值" loading="lazy" src="../../../assets/v3/insurance/color-variant.webp" width="1516" height="535"><figcaption><span><b>設定</b>同一組變數，每個品牌一欄數值。</span><button class="zoom" type="button">原尺寸 ↗</button></figcaption></figure>
+      <figure class="mc rv" style="--d:.08s"><img data-zoom data-full="../../../assets/v3/insurance/brands-top-full.jpg" alt="同一套版面套用三個客戶品牌後的首頁" loading="lazy" src="../../../assets/v3/insurance/brands-top.webp" width="1984" height="700"><figcaption><span><b>結果</b>同一套版面，套用三個品牌後的樣子。</span><button class="zoom" type="button">原尺寸 ↗</button></figcaption></figure>
     </div>
-    <div class="res rv"><span class="lbl">結果 · 回應問題二與問題三</span><b>1 週 → 2 天</b><strong>每個新客戶案的設計工時</strong><p>包含初版、修改與溝通。配置邊界與共用規則建立後，新客戶不再從零重新設計。</p></div>
+    <h4 class="mini rv">套用到元件</h4>
+    <div class="prose rv"><p>元件的顏色、字體和陰影也都綁定這組變數，換品牌時元件跟著換色，狀態與行為不變。這套變數與元件最早為一位客戶製作，之後成為其他客戶的共同基底。</p></div>
+    <figure class="mc rv"><img data-zoom alt="共用元件：按鈕、輸入框、下拉選單與日期選擇，各自列出預設、輸入中、錯誤、停用等狀態" loading="lazy" src="../../../assets/v3/insurance/components.webp" width="1634" height="496" data-full="../../../assets/v3/insurance/components.jpg"><figcaption><span><b>元件</b>按鈕、輸入框、下拉選單與日期選擇，各自包含預設、錯誤、停用等狀態。</span><button class="zoom" type="button">原尺寸 ↗</button></figcaption></figure>
+    <div class="res rv"><span class="lbl">結果 · 回應問題二與問題三</span><b>1 週 → 2 天</b><strong>每個新客戶案的設計工時</strong><p>包含初版、修改與溝通。</p></div>
   </div>
 </div></section>
 
 <section class="csec" id="s-ix"><div class="cshell cin">
   <div class="prose rv"><span class="eb">03 · 設計決策</span>
     <h2><span class="ph">這套框架如何</span><span class="ph">套用在 Marsh 車險</span></h2>
-    <p>範本套用到第一個客戶之後，大部分可以直接使用，只有三個地方需要重新設計。</p></div>
+    <p>範本套用到第一個客戶之後，大部分可以直接使用，只有三個地方需要重新設計，也就是下面的三個設計決策。</p></div>
   <div class="strip rv">
-    <div><span class="k">直接沿用</span><b>首頁版面、流程骨架</b></div>
+    <div><span class="k">直接沿用</span><b><span class="ph">首頁版面、流程骨架、</span><span class="ph">手機／平板／桌機三種寬度</span></b></div>
     <div><span class="k">換設定就好</span><b>品牌色、圖片、方案內容</b></div>
-    <div data-open><span class="k">需要重新設計</span><b>入口、填寫方式、主約與附約頁的版面</b></div>
+    <div data-open><span class="k">需要重新設計</span><ol><li><a href="#s-entry">入口<span aria-hidden="true">↓</span></a></li><li><a href="#s-flow">填寫方式<span aria-hidden="true">↓</span></a></li><li><a href="#s-list">主約與附約頁的版面<span aria-hidden="true">↓</span></a></li></ol></div>
   </div>
 
-  <h4 class="sub rv">Marsh 會有兩種使用情境</h4>
+  <h3 class="sub rv">Marsh 會有兩種使用情境</h3>
   <div class="prose rv"><p>實際操作的人有兩種：買車的車主，以及在展示廳陪車主操作的銷售人員。</p></div>
   <div class="scn rv">
-    <section><span class="k">情境一</span><h4>在汽車展示廳，銷售人員陪著操作</h4><ul><li>銷售人員要邊操作邊解釋</li><li>車主沒耐心，流程長就不想做</li><li>常常做到一半被打斷</li></ul></section>
+    <section><span class="k">情境一</span><h4>在汽車展示廳，銷售人員陪著操作</h4><ul><li>銷售人員用平板，邊操作邊解釋</li><li>車主沒耐心，流程長就不想做</li><li>常常做到一半被打斷</li></ul></section>
     <section><span class="k">情境二</span><h4>回到家，車主自己用手機操作</h4><ul><li>中途會去找資料</li><li>想比較方案、和家人討論</li><li>擔心填錯之後不能改</li></ul></section>
     <div class="lim"><span class="k">共同的限制</span><p>沒有帳號，資料不能留存，所以必須一次寫完。</p></div>
   </div>
   <p class="note2 rv">來源：同仁訪談、操作觀察、內部業務訪談、客戶端回饋。</p>
 
-  <h4 class="sub rv">針對這兩種情境，提出三個設計決策</h4>
+  <h3 class="sub rv">針對這兩種情境，提出三個設計決策</h3>
   <div class="vs">
     <div class="hd rv"><span>情境與限制</span><span>對應的設計決策</span></div>
     <div class="row rv">
-      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"></path><rect x="5" y="11" width="14" height="9" rx="2"></rect></svg><div><span class="k">情境一、情境二</span><h4>想先看到方案，沒耐心先填資料</h4><p>在展示廳的車主沒耐心，流程長就不想做；回到家的車主想先比較方案、和家人討論。</p></div></div>
+      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3"></path><rect x="5" y="11" width="14" height="9" rx="2"></rect></svg><div><span class="k">情境一、情境二</span><h4>想先看到方案，沒耐心先填資料</h4></div></div>
       <i class="ar" aria-hidden="true">→</i>
       <a class="pa" href="#s-entry"><span class="k">設計決策一 · 入口</span><h4>把方案比較放到首頁</h4><p>不必先填個人資料，就能看到各家方案與起始保費。</p></a>
     </div>
     <div class="row rv" style="--d:0.06s">
-      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg><div><span class="k">情境一、情境二、共同的限制</span><h4>要一次寫完，過程卻常被打斷</h4><p>銷售人員要邊操作邊解釋，也常被打斷；自己操作的車主會中途去找資料，又擔心填錯不能改。</p></div></div>
+      <div class="pq"><svg viewbox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg><div><span class="k">情境一、情境二、共同的限制</span><h4>要一次寫完，過程卻常被打斷</h4></div></div>
       <i class="ar" aria-hidden="true">→</i>
       <a class="pa" href="#s-flow"><span class="k">設計決策二 · 填寫方式</span><h4>分頁，一頁只處理一件事</h4><p>步驟列標示做到哪裡；最花心力的放前面，最後一頁可以檢查修改。</p></a>
     </div>
@@ -1491,15 +1580,15 @@ figure.pages .cols li::before{content:"0" counter(pg);display:block;font-size:13
     <h2><span class="ph">從一次性交付，</span><span class="ph">到可重用的交付基礎</span></h2>
     <p>成果來自框架導入前後的人力與時程比較，不是後續使用者體驗改善的行為成效。</p></div>
   <div class="metrics">
-    <div class="metric rv"><small>每案人力投入</small><b>9 → 約 2.4 人週</b><span>每個客戶案所需的工程＋設計人力</span><em>約減少 73%</em></div>
-    <div class="metric rv" style="--d:.08s"><small>交付時間</small><b>3+ 月 → 約 1 月</b><span>每個新客戶案從需求確認到交出初版</span><em>約縮短 67%</em></div>
-    <div class="metric rv" style="--d:.16s"><small>設計工時</small><b>1 週 → 2 天</b><span>每個新客戶案的設計工時，包含初版、修改與溝通</span><em>不再從空白開始設計</em></div>
+    <div class="metric rv"><small>交付時間</small><b>3+ 月 → 約 1 月</b><span>每個新客戶案從需求確認到交出初版</span><em>約縮短 67%</em></div>
+    <div class="metric rv" style="--d:.08s"><small>每案人力投入</small><b>9 → 約 2.4 人週</b><span>每個客戶案所需的工程＋設計人力</span><em>約減少 73%</em></div>
+    <div class="metric rv" style="--d:.16s"><small>設計工時</small><b>1 週 → 2 天</b><span>每個新客戶案的設計工時，包含初版、修改與溝通</span><em>約減少 60%</em></div>
   </div>
   <div class="calc rv">
     <div><span>導入前</span><strong>4 位工程師 × 2 週<br>＋ 1 位設計師 × 1 週<br>＝ 9 人週</strong></div><i>→</i>
     <div><span>導入後</span><strong>2 位工程師 × 1 週<br>＋ 1 位設計師 × 2 天<br>≈ 2.4 人週</strong></div>
   </div>
-  <p class="note2 rv">交付時間比的是同一段流程：從需求確認到交出初版，舊流程要 3 個多月，新流程約 1 個月。舊流程的時間花在設計、業務與客戶的溝通，以及開發。人週只計算工程與設計實際投入的時間，所以比日曆上的時間短。設計工時是設計師實際工作時間的前後比較，包含初版、修改與溝通。四個企業合作案均已上線。</p>
+  <p class="note2 rv">舊流程的時間花在設計、業務與客戶的溝通，以及開發。人週只計算工程與設計實際投入的時間，所以比日曆上的時間短。設計工時以 1 週 5 個工作天計算。</p>
 </div></section>
 
 <section class="related" id="s-related"><div class="cshell cin">
@@ -1638,8 +1727,8 @@ window.ASK_DOC={
         "role"
       ],
       "a": [
-        "我是這個專案的<b>主責產品設計師</b>（2024.11–2024.12），和業務、產品、設計、工程一起合作。",
-        "範圍包含問題定義、交付模型、配置邊界，以及表單與申請流程設計；我主導「範本＋受控模組化」的方向，並與產品、工程共同定義配置邊界。"
+        "我是這個專案的<b>主責產品設計師</b>（2024.11–2024.12），帶領 1 位設計師，和業務、產品、工程一起合作。",
+        "範圍包含問題定義、交付模型、配置邊界、品牌變數與共用元件，以及表單與申請流程設計；我主導「範本＋受控模組化」的方向，並與產品、工程共同定義配置邊界。"
       ],
       "next": [
         "decisions",
@@ -1708,14 +1797,21 @@ window.ASK_DOC={
         "分層",
         "三層",
         "品牌色",
+        "元件",
+        "變數",
+        "figma",
+        "token",
+        "component",
+        "variable",
         "boundary",
         "config"
       ],
       "a": [
         "我盤點畫面元素，與產品、工程逐項評估，分成三層：",
-        "・<b>可配置</b>：品牌色、字體、插圖與圖片",
+        "・<b>可配置</b>：品牌色、字體、插圖與圖片；品牌色依客戶 CI 配出幾組讓客戶選，主視覺圖有固定的尺寸與構圖規格",
         "・<b>有限配置</b>：從不同專案累積下來的模組、變體與內容區塊中選配",
         "・<b>鎖定</b>：資訊架構、版面與網格、元件行為、驗證邏輯、核心流程",
+        "品牌色用 Figma 變數管理，元件的顏色、字體和陰影也綁定同一組變數，換品牌時元件跟著換色，狀態與行為不變。",
         "建立後，新客戶的設計工時從 <b>1 週縮短到 2 天</b>。"
       ],
       "next": [
@@ -1747,12 +1843,17 @@ window.ASK_DOC={
         "首頁",
         "驗證",
         "車險",
+        "平板",
+        "手機",
+        "裝置",
+        "響應式",
         "marsh",
         "interaction",
-        "form"
+        "form",
+        "responsive"
       ],
       "a": [
-        "Marsh 是第一個採用這套框架的客戶，所以直接拿它的車險專案來驗證。首頁版面與流程骨架沿用範本，範本不夠用的三個地方則另外決定，後來都回到範本成為預設。同一個流程要服務兩種情境（在汽車展示廳由銷售人員陪同、車主回家自己操作），而且資料不能留存，必須一次寫完：",
+        "Marsh 是第一個採用這套框架的客戶，所以直接拿它的車險專案來驗證。首頁版面、流程骨架與手機／平板／桌機三種寬度沿用範本，範本不夠用的三個地方則另外決定，後來都回到範本成為預設。同一個流程要服務兩種情境（在汽車展示廳由銷售人員用平板陪同操作、車主回家自己用手機操作），而且資料不能留存，必須一次寫完：",
         "・<b>入口</b>：把方案比較放到首頁，只選幾個基本條件就能看到各家方案與起始保費，選定後才進入報價；不必先交出個人資料，也不用同時連線多家保險公司",
         "・<b>填寫方式</b>：首頁之後拆成四頁，一頁只處理一件事，讓人能一次寫完；順序是報價資料 → 主約與附約 → 聯絡資料 → 確認內容，最花心力的放前面",
         "・<b>開發上的取捨</b>：主約與附約頁從卡片改成等寬列表，逐項列出，也不增加開發成本",
@@ -1808,7 +1909,7 @@ window.ASK_DOC={
       "a": [
         "・<b>交付時間</b>：從需求確認到交出初版，3+ 月 → 約 1 月（縮短約 67%）；比的是同一段流程，舊流程的時間花在設計、業務與客戶的溝通，以及開發",
         "・<b>每案人力</b>：9 → 約 2.4 人週（減少約 73%）。導入前是 4 位工程師 × 2 週＋1 位設計師 × 1 週；導入後是 2 位工程師 × 1 週＋1 位設計師 × 2 天",
-        "・<b>設計工時</b>：1 週 → 2 天（包含初版、修改與溝通）",
+        "・<b>設計工時</b>：1 週 → 2 天（約減少 60%，包含初版、修改與溝通）",
         "這些是框架導入前後的人力與時程比較，不是使用者行為的成效。"
       ],
       "next": [
@@ -2048,7 +2149,7 @@ addEventListener('keydown',e=>{if(viewer.dataset.open!=='true')return;if(e.key==
     "sum": [
       "2022–2026 年在 AIFT 擔任產品設計師／產品規劃，負責 B2B 產品從問題定義、數據與需求分析到產品落地，產品橫跨 AI、Cybersecurity 與 FinTech，服務多個亞洲市場。主要做了這五件事：",
       "・保險 SaaS 交付框架：交付週期縮短 <b>67%</b>",
-      "・資安產品共用設計系統：維護成本省下 <b>50%</b>",
+      "・資安產品共用設計系統：PM 與設計的迭代週期 <b>2 週 → 1 週</b>",
       "・資安官網改版：平均停留 <b>5 秒 → 40 秒</b>",
       "・AI 客服：預估每年省下約 <b>720 小時</b>工時",
       "・服務模式重組：每月承接 <b>1 → 3 案</b>"
@@ -2102,18 +2203,18 @@ addEventListener('keydown',e=>{if(viewer.dataset.open!=='true')return;if(e.key==
       "元件"
     ],
     "sum": [
-      "為 2 套大型資安產品建立共用設計系統，維護成本省下 <b>50%</b>，製作效率提升 2 倍。"
+      "為 2 套大型資安產品建立共用設計系統，PM 與設計的迭代週期從 <b>2 週縮短為 1 週</b>，單畫面建置從 3 天降為 2 天。"
     ],
     "why": [
       "2 套大型資安產品的品牌與元件規則分散，維護成本高，做新產品 MVP 時也常要重新設計。"
     ],
     "how": [
-      "建立兩套產品共用的設計系統，把分散的品牌與元件規則整合成<b>四層 Token 架構</b>，讓產品、設計與工程從同一套基礎迭代。"
+      "建立兩套產品共用的設計系統：品牌差異用可替換的 <b>Token</b> 處理，元件與 Pattern 放在<b>四層設計檔案</b>裡統一管理，讓產品、設計與工程從同一套基礎迭代。"
     ],
     "result": [
-      "・維護成本與 MVP 重新設計的開發時間：省下 <b>50%</b>",
-      "・PM—設計迭代週期：<b>2 週 → 1 週</b>",
-      "・單畫面建置時間：<b>3 → 2 天</b>"
+      "・PM—設計迭代週期：<b>2 週 → 1 週</b>（迭代時間減半）",
+      "・單畫面建置時間：<b>3 → 2 天</b>",
+      "・共用覆蓋：約 <b>80%</b> 的既有畫面需求可由共用元件與 Pattern 支援"
     ],
     "when": [
       "2026 年，AIFT（台灣）。"
@@ -2173,7 +2274,6 @@ addEventListener('keydown',e=>{if(viewer.dataset.open!=='true')return;if(e.key==
   },
   "energy": {
     "n": "NextDrive 能源產品",
-    "url": "nextdrive-proto.html",
     "k": [
       "能源",
       "電表",

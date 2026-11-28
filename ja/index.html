@@ -6,9 +6,7 @@
 <meta name="description" content="ユーザー・事業・技術の制約から本質的な課題を見極め、判断をチームが継続利用できる仕組みに変えます。"><link rel="canonical" href="https://nekock.github.io/timothy-portfolio-v2/ja/"><link rel="alternate" hreflang="en" href="https://nekock.github.io/timothy-portfolio-v2/"><link rel="alternate" hreflang="zh-Hant" href="https://nekock.github.io/timothy-portfolio-v2/zh/"><link rel="alternate" hreflang="ja" href="https://nekock.github.io/timothy-portfolio-v2/ja/"><link rel="alternate" hreflang="x-default" href="https://nekock.github.io/timothy-portfolio-v2/"><title>Timothy Lau｜シニアプロダクトデザイナー</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700;900&amp;family=Noto+Serif+TC:wght@700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/v3/site.css">
-<script src="../assets/v3/site.js" defer></script>
-<style>
+<link rel="stylesheet" href="../assets/v3/site.css"><style>
 :root{
   --ink:#0B132B;--ink-dim:#060B18;--sand:#F3F4F6;--sand-2:#E9EBEF;--card:#FFFFFF;--text:#17233F;--muted:#62656C;
   --line:rgba(23,35,63,.14);--blue:#2E5BD6;--deep:#1B3160;--on-ink:#F6F6F4;--on-ink-muted:#AEB8D0;
@@ -121,7 +119,7 @@ p.lead{margin-top:20px;font-size:clamp(15px,1.25vw,19px);line-height:1.75;color:
 .js #hero.settled .h1 .ln{overflow:visible}
 #hero :is(.name,.h1 .ln>span,.lead,.stats){transform-origin:0 100%}
 /* scroll cue + peeking edge */
-.cue{position:absolute;left:50%;bottom:calc(var(--peek) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--on-ink-muted);transition:color .25s var(--ease)}
+.cue{position:absolute;left:50%;bottom:calc(var(--peek) + 16px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--on-ink-muted);padding:8px 10px;margin-bottom:-8px;transition:color .25s var(--ease)}
 .cue:hover{color:var(--on-ink)}
 .cue svg{animation:bob 1.8s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
@@ -168,8 +166,8 @@ canvas.method:focus-visible{outline:2px solid #9DB7FF;outline-offset:-5px;border
 .col{border-top:1px solid var(--line);padding-top:18px}
 #steps .col{border-top:0;padding-top:8px}
 .col .no{font-size:14px;font-weight:700;color:var(--blue);letter-spacing:.02em}
-.col h4{font-size:clamp(19px,1.7vw,24px);font-weight:700}
-.col .no + h4{margin-top:8px}
+.col :is(h3,h4){font-size:clamp(19px,1.7vw,24px);font-weight:700}
+.col .no + :is(h3,h4){margin-top:8px}
 .col p{font-size:15px;line-height:1.75;color:var(--muted);margin-top:8px}
 #about{padding-bottom:clamp(48px,8vh,96px)}
 #value{padding-top:clamp(24px,4vh,48px)}
@@ -264,7 +262,7 @@ canvas.method:focus-visible{outline:2px solid #9DB7FF;outline-offset:-5px;border
 #contact .h2{max-width:13.5em}
 #contact .body{color:var(--on-ink-muted);max-width:46ch;font-size:16px}
 #contact .me{max-width:40em;padding-top:18px;border-top:1px solid rgba(246,246,244,.14);font-size:14.5px;line-height:1.8;color:var(--on-ink-muted)}
-footer .totop{transition:color .25s var(--ease)}
+footer .totop{display:inline-block;padding:8px 0;margin:-8px 0;transition:color .25s var(--ease)}
 footer .totop:hover{color:var(--on-ink)}
 footer{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;display:flex;justify-content:space-between;font-size:13px;color:var(--on-ink-muted)}
 
@@ -391,7 +389,7 @@ footer{bottom:92px}
   .span-5,.span-7{grid-column:span 12}
 }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&amp;display=swap"><style>html[lang="ja"] body{font-family:"Inter Tight","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif}</style></head>
+<script src="../assets/v3/site.js" defer></script><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&amp;display=swap"><style>html[lang="ja"] body{font-family:"Inter Tight","Noto Sans JP","Hiragino Kaku Gothic ProN",sans-serif}</style></head>
 <body data-page="home">
 <header data-tone="dark" data-compact="false">
   <a class="brand" href="#hero" aria-label="Timothy Lau">
@@ -411,14 +409,7 @@ footer{bottom:92px}
         <a role="menuitemradio" aria-checked="true" href="../ja/" data-locale="ja">日本語</a>
       </div>
     </div>
-    <div class="resume-wrap">
-      <button class="pill resume-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resume-menu">履歴書 <span aria-hidden="true">↓</span></button>
-      <div class="resume-menu" id="resume-menu" data-open="false">
-        <a href="../assets/v3/Timothy-Lau-Resume-EN.pdf" download>英語版履歴書</a>
-        <a href="../assets/v3/Timothy-Lau-Resume-ZH.pdf" download>中国語版履歴書</a>
-      </div>
-    </div>
-  </nav>
+    <div class="resume-wrap"><button class="pill resume-button" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="resume-menu">履歴書 <span aria-hidden="true">↓</span></button><div class="resume-menu" id="resume-menu" data-open="false"><a href="../assets/v3/Timothy-Lau-Resume-EN.pdf" download="">英語版履歴書</a><a href="../assets/v3/Timothy-Lau-Resume-ZH.pdf" download="">中国語版履歴書</a></div></div></nav>
 </header>
 
 <div class="ask" id="ask" data-dock="false" data-open="false">
@@ -441,7 +432,7 @@ footer{bottom:92px}
     <div class="copy">
       <p class="name iv" style="--d:.1s">プロダクトデザイナー · 課題定義から実装・提供まで</p>
       <h1 class="h1"><span class="ln"><span class="soft">複雑な制約を、</span></span><span class="ln"><span>明確なプロダクト判断と<span class="serif gt">拡張可能なプロダクト</span>へ。</span></span></h1>
-      <p class="lead iv" style="--d:.65s">ユーザーニーズ、事業目標、技術的な実現条件を揃え、プロダクトの方向性を、使いやすいワークフローとチームが継続して提供できる仕組みへ落とし込みます。</p>
+      <p class="lead iv" style="--d:.65s">ユーザーニーズ、事業目標、技術的な実現条件を揃え、プロダクトの方向性を、使いやすいワークフローと、チームが継続して使えるデザインシステムとプロダクトルールへ落とし込みます。</p>
     </div>
     <div class="stats iv" style="--d:.85s">
       <div class="stat"><b><span class="num-c" data-to="9">9</span><small>年</small></b><span>プロダクトデザイン経験</span></div>
@@ -472,9 +463,9 @@ footer{bottom:92px}
     <button class="mhint" id="mplay" type="button" hidden><i aria-hidden="true"></i><span>もう一度見る</span></button>
   </div>
   <div class="cols" id="steps">
-    <div class="col rv" style="--d:.1s"><div class="no">01</div><h4>課題を明確にする</h4><p>散在する要望・症状・制約を、チームが本当に取り組むべき中心課題へ整理します。</p></div>
-    <div class="col rv key" style="--d:.2s"><div class="no">02</div><h4>方向を判断できる状態にする</h4><p>選択肢・リスク・トレードオフを可視化し、議論を実行可能なプロダクト判断へ進めます。</p></div>
-    <div class="col rv" style="--d:.3s"><div class="no">03</div><h4>判断を定着させる</h4><p>一度きりの解決を再利用可能なルール・プロセス・仕組みに変え、手戻りと連携コストを減らします。</p></div>
+    <div class="col rv" style="--d:.1s"><div class="no">01</div><h3>課題を明確にする</h3><p>散在する要望・症状・制約を、チームが本当に取り組むべき中心課題へ整理します。</p></div>
+    <div class="col rv key" style="--d:.2s"><div class="no">02</div><h3>方向を判断できる状態にする</h3><p>選択肢・リスク・トレードオフを可視化し、議論を実行可能なプロダクト判断へ進めます。</p></div>
+    <div class="col rv" style="--d:.3s"><div class="no">03</div><h3>判断を定着させる</h3><p>一度きりの解決を、再利用可能なデザインシステム・ルール・プロセスに変え、手戻りと連携コストを減らします。</p></div>
   </div>
 </section>
 
@@ -483,9 +474,9 @@ footer{bottom:92px}
     <div class="rv" style="--d:.35s"><span class="chip">チームが得るもの</span>
     <h2 class="h2" style="margin-top:14px"><span class="ph">明確な判断を、</span><span class="ph">チームが前進するための基盤に。</span></h2></div>
     <div class="cols">
-      <div class="col rv" style="--d:.5s"><h4>手戻りを減らす</h4><p>開発前に本質的な課題・制約・トレードオフを明確にし、途中でのやり直しを減らします。</p></div>
-      <div class="col rv" style="--d:.62s"><h4>認識合わせの往復を減らす</h4><p>PM・デザイン・開発・事業が同じ課題と選択肢から議論を始め、次の判断を早めます。</p></div>
-      <div class="col rv" style="--d:.74s"><h4>毎回ゼロから始めない</h4><p>有効な方法を再利用可能なルールと基盤にし、次のデリバリーで同じ探索を繰り返さないようにします。</p></div>
+      <div class="col rv" style="--d:.5s"><h3>手戻りを減らす</h3><p>開発前に本質的な課題・制約・トレードオフを明確にし、途中でのやり直しを減らします。</p></div>
+      <div class="col rv" style="--d:.62s"><h3>認識合わせの往復を減らす</h3><p>PM・デザイン・開発・事業が同じ課題と選択肢から議論を始め、次の判断を早めます。</p></div>
+      <div class="col rv" style="--d:.74s"><h3>毎回ゼロから始めない</h3><p>有効な方法を再利用可能なルールと基盤にし、次のデリバリーで同じ探索を繰り返さないようにします。</p></div>
     </div>
   </div>
 </section>
@@ -637,7 +628,7 @@ const WORK=[
       "開発＋デザイン工数"
     ],
     "c": "assets/images/original/insuranceHero.webp",
-    "s": "<img class=\"win\" alt=\"\" src=\"../assets/images/original/insuranceProcess3.webp\" style=\"left:9%;top:12%;width:116%;height:100%;object-position:0 0\" loading=\"eager\" fetchpriority=\"high\" width=\"1518\" height=\"1442\">"
+    "s": "<img class=\"win\" alt=\"\" src=\"../assets/images/original/insuranceProcess3.webp\" style=\"left:9%;top:12%;width:116%;height:100%;object-position:0 0\" width=\"1518\" height=\"1442\" loading=\"eager\" fetchpriority=\"high\">"
   },
   {
     "t": "2製品で重複していたデザインを、 共に改善できる基盤へ",
@@ -652,7 +643,7 @@ const WORK=[
       "1画面の構築時間"
     ],
     "c": "assets/images/original/onesleeveHero.webp",
-    "s": "<img class=\"win\" alt=\"\" src=\"../assets/images/original/onesleeveResult2.webp\" style=\"left:8%;top:9%;width:104%;height:auto;aspect-ratio:1542/964;object-position:0 0\" loading=\"eager\" fetchpriority=\"high\" width=\"1542\" height=\"964\"><img class=\"win\" alt=\"\" src=\"../assets/images/original/onesleeveResult5.webp\" style=\"left:26%;top:42%;width:104%;height:auto;aspect-ratio:1544/1004;object-position:0 0\" loading=\"eager\" fetchpriority=\"high\" width=\"1544\" height=\"1004\">"
+    "s": "<img class=\"win\" alt=\"\" src=\"../assets/images/original/onesleeveResult2.webp\" style=\"left:8%;top:9%;width:104%;height:auto;aspect-ratio:1542/964;object-position:0 0\" width=\"1542\" height=\"964\" loading=\"eager\" fetchpriority=\"high\"><img class=\"win\" alt=\"\" src=\"../assets/images/original/onesleeveResult5.webp\" style=\"left:26%;top:42%;width:104%;height:auto;aspect-ratio:1544/1004;object-position:0 0\" width=\"1544\" height=\"1004\" loading=\"eager\" fetchpriority=\"high\">"
   },
   {
     "t": "<span class=\"ph\">汎用リモコンの仮説を見直し、</span><span class=\"ph\">シーン中心のスマートホームへ</span>",
@@ -1576,6 +1567,7 @@ addEventListener('resize',onScroll);
     const [e,es]=top(ENT,q),[f,fs]=top(FACET,q),[g,gs]=top(GEN,q),other=/他の|別の|全部|全体|すべて/.test(q);
     if(DOC){
       const [d,ds]=top(DOC.items,q),here=!ctx||ctx===DOC.id||/この事例|このプロジェクト|このページ/.test(q);
+      /* another experience is only followed when it is named more clearly than anything on this page */
       if(e&&e!==DOC.id&&es>ds)return f?e+'.'+f:e;
       if(!here&&f&&!other&&fs>=gs&&fs>=ds&&follow(q))return ctx+'.'+f;
       if(d&&ds>=gs)return tie(DOC.items,q,'d.')||'d.'+d;
